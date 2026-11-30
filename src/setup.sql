@@ -188,6 +188,18 @@ CREATE TABLE IF NOT EXISTS public.users (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+INSERT INTO public.users (name, email, password_hash, role_id)
+SELECT 'Course Grader Admin',
+       'grader.admin@example.com',
+       '$2b$10$tLq6U.E9/nQ/C1r89jeO7uxWJ7JTJFKpvoDHzXLJ.C/wjK.RScHIC',
+       role_id
+FROM public.roles
+WHERE role_name = 'admin'
+ON CONFLICT (email) DO UPDATE
+SET name = EXCLUDED.name,
+    password_hash = EXCLUDED.password_hash,
+    role_id = EXCLUDED.role_id;
+
 CREATE TABLE IF NOT EXISTS public.web_sessions (
   session_id TEXT PRIMARY KEY,
   session_data JSONB NOT NULL,
