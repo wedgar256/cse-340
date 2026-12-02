@@ -24,8 +24,8 @@ CREATE TABLE IF NOT EXISTS public.users (
 
 INSERT INTO public.users (name, email, password_hash, role_id)
 SELECT 'Course Grader Admin',
-       'grader.admin@example.com',
-       '$2b$10$tLq6U.E9/nQ/C1r89jeO7uxWJ7JTJFKpvoDHzXLJ.C/wjK.RScHIC',
+       'admin@example.com',
+       '$2b$10$JTfDqznulUHk25L7khzMReyXZmfkx3DDSFTkOlDWVZAxEfj.e33R.',
        role_id
 FROM public.roles
 WHERE role_name = 'admin'
