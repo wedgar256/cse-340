@@ -68,15 +68,39 @@ const testConnection = async () => {
   }
 };
 
-const initializeDatabase = async () => {
-  const [schemaSql, authSchemaSql] = await Promise.all([
-    readFile(schemaPath, 'utf8'),
-    readFile(authSchemaPath, 'utf8'),
-  ]);
+const requiredTables = [
+  'organization',
+  'service_project',
+  'category',
+  'project_category',
+  'roles',
+  'users',
+  'web_sessions',
+];
 
-  await db.query(schemaSql);
+const findMissingTables = async () => {
+  const result = await db.query(
+    `SELECT tablename
+     FROM pg_tables
+     WHERE schemaname = 'public' AND tablename = ANY($1::text[]);`,
+    [requiredTables],
+  );
+  const existing = new Set(result.rows.map((row) => row.tablename));
+  return requiredTables.filter((table) => !existing.has(table));
+};
+
+const initializeDatabase = async () => {
+  const missingTables = await findMissingTables();
+  const authSchemaSql = await readFile(authSchemaPath, 'utf8');
+
+  if (missingTables.length > 0) {
+    console.log(`Initializing database schema (missing: ${missingTables.join(', ')}).`);
+    const schemaSql = await readFile(schemaPath, 'utf8');
+    await db.query(schemaSql);
+  }
+
   await db.query(authSchemaSql);
-  console.log('Database schema, seed data, and admin account are ready.');
+  console.log('Database is ready. Admin account ensured.');
 };
 
 export { db as default, testConnection, initializeDatabase };
