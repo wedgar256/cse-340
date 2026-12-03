@@ -1,4 +1,11 @@
 import { Pool } from 'pg';
+import { readFile } from 'fs/promises';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const schemaPath = path.join(__dirname, '..', 'setup.sql');
+const authSchemaPath = path.join(__dirname, '..', 'week05-auth-setup.sql');
 
 const connectionString = process.env.DATABASE_URL || process.env.DB_URL;
 const nodeEnvironment = (process.env.NODE_ENV || 'production').toLowerCase();
@@ -61,4 +68,15 @@ const testConnection = async () => {
   }
 };
 
-export { db as default, testConnection };
+const initializeDatabase = async () => {
+  const [schemaSql, authSchemaSql] = await Promise.all([
+    readFile(schemaPath, 'utf8'),
+    readFile(authSchemaPath, 'utf8'),
+  ]);
+
+  await db.query(schemaSql);
+  await db.query(authSchemaSql);
+  console.log('Database schema, seed data, and admin account are ready.');
+};
+
+export { db as default, testConnection, initializeDatabase };

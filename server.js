@@ -3,7 +3,7 @@ import session from 'express-session';
 import { fileURLToPath } from 'url';
 import path from 'path';
 import 'dotenv/config';
-import db, { testConnection } from './src/models/db.js';
+import db, { testConnection, initializeDatabase } from './src/models/db.js';
 import router from './src/routes.js';
 import flashMiddleware from './src/middleware/flash.js';
 import PostgresSessionStore from './src/middleware/postgres-session-store.js';
@@ -87,6 +87,7 @@ app.use((err, req, res, next) => {
 
 const startServer = async () => {
   await testConnection();
+  await initializeDatabase();
   app.listen(PORT, () => {
     console.log(`Server is running at http://127.0.0.1:${PORT}`);
     console.log(`Environment: ${NODE_ENV}`);
