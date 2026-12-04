@@ -1,0 +1,32 @@
+<%- include('partials/header') %>
+<main>
+  <p class="eyebrow">Your commitments</p>
+  <h1><%= title %></h1>
+  <% if (projects.length > 0) { %>
+    <ul class="card-grid project-grid">
+      <% projects.forEach(project => { %>
+        <li class="data-card project-card">
+          <div class="card-content">
+            <p class="eyebrow"><%= project.organization_name %></p>
+            <h2><a href="/project/<%= project.project_id %>"><%= project.title %></a></h2>
+            <p><%= project.description %></p>
+            <div class="project-meta">
+              <span><strong>Location</strong><%= project.location %></span>
+              <span><strong>Date</strong><%= project.date %></span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="button button-secondary" href="/project/<%= project.project_id %>">View project</a>
+            <form action="/remove-volunteer/<%= project.project_id %>" method="POST" class="inline-form">
+              <input type="hidden" name="redirectTo" value="/volunteering">
+              <button type="submit" class="button button-quiet">Remove volunteering</button>
+            </form>
+          </div>
+        </li>
+      <% }); %>
+    </ul>
+  <% } else { %>
+    <p class="empty-state">You have not volunteered for any projects yet.</p>
+  <% } %>
+</main>
+<%- include('partials/footer') %>

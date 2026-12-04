@@ -292,6 +292,11 @@ a:hover {
   padding-top: 0.25rem;
 }
 
+.inline-form {
+  display: inline-flex;
+  margin: 0;
+}
+
 .button,
 button {
   display: inline-flex;

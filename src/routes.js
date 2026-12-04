@@ -45,6 +45,11 @@ import {
   showDashboard,
   showUsersPage,
 } from './controllers/users.js';
+import {
+  processVolunteer,
+  processRemoveVolunteer,
+  showVolunteeringPage,
+} from './controllers/volunteers.js';
 
 const router = express.Router();
 
@@ -55,6 +60,9 @@ router.get('/login', showLoginForm);
 router.post('/login', loginValidation, processLoginForm);
 router.post('/logout', processLogout);
 router.get('/dashboard', requireLogin, showDashboard);
+router.get('/volunteering', requireLogin, showVolunteeringPage);
+router.post('/volunteer/:projectId', requireLogin, processVolunteer);
+router.post('/remove-volunteer/:projectId', requireLogin, processRemoveVolunteer);
 router.get('/users', requireRole('admin'), showUsersPage);
 router.get('/organizations', showOrganizationsPage);
 router.get('/projects', showProjectsPage);

@@ -14,6 +14,17 @@
         <% if (user && user.role_name === 'admin') { %>
           <a class="button button-primary" href="/edit-project/<%= projectDetails.project_id %>">Edit project</a>
         <% } %>
+        <% if (isLoggedIn) { %>
+          <% if (isVolunteering) { %>
+            <form action="/remove-volunteer/<%= projectDetails.project_id %>" method="POST" class="inline-form">
+              <button type="submit" class="button button-secondary">Remove volunteering</button>
+            </form>
+          <% } else { %>
+            <form action="/volunteer/<%= projectDetails.project_id %>" method="POST" class="inline-form">
+              <button type="submit" class="button button-secondary">Volunteer for this project</button>
+            </form>
+          <% } %>
+        <% } %>
         <a class="button button-quiet" href="/projects">All projects</a>
       </div>
       <div class="section-heading category-heading">

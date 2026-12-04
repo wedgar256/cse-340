@@ -83,14 +83,14 @@ const updateCategory = async (categoryId, name) => {
 };
 
 const updateCategoryAssignments = async (projectId, categoryIds) => {
+  await db.query('DELETE FROM public.project_category WHERE project_id = $1;', [projectId]);
+  if (categoryIds.length === 0) return;
+
   const query = `
-    WITH removed AS (
-      DELETE FROM public.project_category
-      WHERE project_id = $1
-    )
     INSERT INTO public.project_category (project_id, category_id)
     SELECT $1, selected.category_id
-    FROM unnest($2::integer[]) AS selected(category_id);
+    FROM unnest($2::integer[]) AS selected(category_id)
+    ON CONFLICT DO NOTHING;
   `;
 
   await db.query(query, [projectId, categoryIds]);

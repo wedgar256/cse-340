@@ -208,3 +208,10 @@ CREATE TABLE IF NOT EXISTS public.web_sessions (
 
 CREATE INDEX IF NOT EXISTS web_sessions_expires_at_idx
   ON public.web_sessions(expires_at);
+
+CREATE TABLE IF NOT EXISTS public.project_volunteer (
+  project_id INTEGER NOT NULL REFERENCES public.service_project(project_id) ON DELETE CASCADE,
+  user_id INTEGER NOT NULL REFERENCES public.users(user_id) ON DELETE CASCADE,
+  volunteered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (project_id, user_id)
+);

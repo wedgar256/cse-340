@@ -6,11 +6,12 @@
     <div class="detail-content">
       <h2>Welcome, <%= name %></h2>
       <p>Email: <%= email %></p>
-      <% if (user && user.role_name === 'admin') { %>
-        <div class="card-actions">
-          <a class="button button-primary" href="/users">View registered users</a>
-        </div>
-      <% } %>
+      <div class="card-actions">
+        <a class="button button-primary" href="/volunteering">View my volunteering</a>
+        <% if (user && user.role_name === 'admin') { %>
+          <a class="button button-quiet" href="/users">View registered users</a>
+        <% } %>
+      </div>
     </div>
   </section>
 </main>

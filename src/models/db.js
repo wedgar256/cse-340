@@ -76,6 +76,7 @@ const requiredTables = [
   'roles',
   'users',
   'web_sessions',
+  'project_volunteer',
 ];
 
 const findMissingTables = async () => {

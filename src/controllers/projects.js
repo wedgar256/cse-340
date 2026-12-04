@@ -7,6 +7,7 @@ import {
   getProjectDetails,
   updateProject,
 } from '../models/projects.js';
+import { isUserVolunteering } from '../models/volunteers.js';
 
 const projectValidation = [
   body('title')
@@ -70,8 +71,11 @@ const showProjectDetailsPage = async (req, res) => {
   }
 
   const categories = await getCategoriesByServiceProjectId(projectId);
+  const isVolunteering = req.session?.user
+    ? await isUserVolunteering(projectId, req.session.user.user_id)
+    : false;
   const title = 'Project Details';
-  res.render('project', { title, projectDetails, categories });
+  res.render('project', { title, projectDetails, categories, isVolunteering });
 };
 
 const showNewProjectForm = async (req, res) => {
