@@ -30,7 +30,7 @@
       <div class="section-heading category-heading">
         <h2>Categories</h2>
         <% if (user && user.role_name === 'admin') { %>
-          <a class="button button-quiet" href="/assign-categories/<%= projectDetails.project_id %>">Edit categories</a>
+          <a class="button button-quiet" href="/assign-categories/<%= projectDetails.project_id %>">Update categories</a>
         <% } %>
       </div>
       <% if (categories.length > 0) { %>

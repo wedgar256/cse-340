@@ -26,7 +26,7 @@
         <div class="card-actions">
           <a class="button button-secondary" href="/project/<%= project.project_id %>">View project</a>
           <% if (user && user.role_name === 'admin') { %>
-            <a class="button button-quiet" href="/assign-categories/<%= project.project_id %>">Edit categories</a>
+            <a class="button button-quiet" href="/assign-categories/<%= project.project_id %>">Update categories</a>
           <% } %>
         </div>
       </li>

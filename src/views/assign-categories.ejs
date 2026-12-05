@@ -15,7 +15,7 @@
             id="category-<%= category.category_id %>"
             name="categoryIds"
             value="<%= category.category_id %>"
-            <%= assignedCategories.some(assigned => assigned.category_id === category.category_id) ? 'checked' : '' %>
+            <%= assignedCategories.some(assigned => String(assigned.category_id) === String(category.category_id)) ? 'checked' : '' %>
           >
           <span><%= category.name %></span>
         </label>
